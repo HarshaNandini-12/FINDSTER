@@ -1,0 +1,604 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --cream: #F5F0E8;
+    --beige: #E8DCCB;
+    --brown: #795548;
+    --coffee: #4E342E;
+    --muted: #A1887F;
+    --white: #FFFFFF;
+    --text: #44352F;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(78, 52, 46, 0.06);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--muted);
+}
+
+/* HERO SECTION */
+
+#home {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(45, 31, 25, 0.85),
+            rgba(45, 31, 25, 0.35)
+        ),
+        url("images/campus.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+#home h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    max-width: 650px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #F5EDE4;
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+    background: var(--coffee);
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 8%;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+/* SEARCH */
+
+#items {
+    background: var(--cream);
+}
+
+#searchInput {
+    width: min(100%, 550px);
+    padding: 15px 18px;
+    border: 1px solid var(--beige);
+    border-radius: 9px;
+    background: white;
+    outline: none;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+#searchInput:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.10);
+}
+
+/* ITEM CARDS */
+
+#itemList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.item-card {
+    background: white;
+    padding: 17px;
+    border-radius: 14px;
+    border: 1px solid #EAE0D5;
+    box-shadow: 0 5px 20px rgba(78, 52, 46, 0.06);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.item-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(78, 52, 46, 0.12);
+}
+
+.item-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #F8F5F0;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.item-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.item-card p {
+    font-size: 14px;
+    color: #76665D;
+    margin-bottom: 6px;
+}
+
+/* FORMS */
+
+#authSection,
+#reportSection {
+    background: #EFE6DA;
+    border-radius: 18px;
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 40px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form label {
+    color: var(--coffee);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D9C9B8;
+    border-radius: 8px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.09);
+}
+
+form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#imagePreview {
+    border-radius: 10px;
+    background: white;
+    padding: 5px;
+}
+
+/* REPORT SECTION */
+
+#report {
+    text-align: center;
+    background: var(--beige);
+}
+
+#report h2 {
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--coffee);
+    color: #F5EDE4;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 14px;
+}
+
+/* HIDDEN */
+
+.hidden {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    #home {
+        min-height: 450px;
+        padding: 75px 7%;
+    }
+
+    #home h2 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    #authSection,
+    #reportSection {
+        margin: 20px 5%;
+        padding: 25px;
+    }
+
+    #searchInput {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    #itemList {
+        grid-template-columns: 1fr;
+    }
+}
+/* CLICK EFFECT FOR ITEM CARDS */
+
+.item-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.item-card:active {
+    background: #E8DCCB;
+    border: 2px solid #795548;
+    transform: scale(0.97);
+    box-shadow: 0 5px 18px rgba(78, 52, 46, 0.15);
+}
+
+/* Keyboard selection */
+.item-card:focus {
+    outline: 2px solid #795548;
+    background: #F0E4D5;
+}
+
+/* Click effect for buttons */
+button:active {
+    background: #A1887F;
+    transform: scale(0.96);
+}
+
+/* Click effect for input boxes */
+input:focus,
+textarea:focus,
+select:focus {
+    background: #FFFDF9;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+/* NAVBAR IMPROVEMENTS */
+
+header {
+    padding: 18px 6%;
+    background: #FFFFFF;
+}
+
+nav {
+    gap: 25px;
+}
+
+nav a {
+    color: #44352F;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #A1887F;
+}
+
+/* LOGIN AND SIGNUP BUTTONS */
+
+header button {
+    background: #4E342E;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 23px;
+    font-weight: 600;
+}
+
+header button:hover {
+    background: #795548;
+}
+
+/* EXPLORE ITEMS BUTTON */
+
+#home a {
+    display: inline-block;
+    background: #4E342E;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#home a:hover {
+    background: #795548;
+    transform: translateY(-3px);
+}
+#home a {
+    background: #FFFFFF !important;
+    color: #4E342E !important;
+    padding: 14px 28px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid #FFFFFF;
+    transition: 0.3s ease;
+}
+
+#home a:hover {
+    background: #E8DCCB !important;
+    color: #4E342E !important;
+    transform: translateY(-3px);
+}
+/* LOST AND FOUND BADGES */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 10px 0;
+}
+
+.status-badge.lost {
+    background: #F3E0DC;
+    color: #963F32;
+    border: 1px solid #D9A69C;
+}
+
+.status-badge.found {
+    background: #E2EDE2;
+    color: #426B48;
+    border: 1px solid #A9C5AA;
+}
+.item-details-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 20, 15, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.item-details-box {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.details-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #F5F0E8;
+    margin-bottom: 15px;
+}
+
+.item-details-box h2 {
+    color: #4E342E;
+    margin-bottom: 18px;
+}
+
+.item-details-box p {
+    color: #795548;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: #E8DCCB;
+    color: #4E342E;
+    font-size: 25px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.details-button {
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.details-button:hover {
+    background: #4E342E;
+}
+.close-popup {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #E8DCCB !important;
+    color: #4E342E !important;
+    border: none !important;
+    font-size: 25px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+/* ADMIN DASHBOARD */
+
+#adminSection {
+    background: #F5F0E8;
+    padding: 40px 25px;
+    margin: 30px auto;
+    border-radius: 18px;
+    max-width: 1000px;
+}
+
+#adminSection h2 {
+    color: #4E342E;
+    margin-bottom: 10px;
+}
+
+#adminSection > p {
+    color: #795548;
+    margin-bottom: 25px;
+}
+
+.claim-card {
+    background: #FFFFFF;
+    border: 1px solid #E8DCCB;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 15px 0;
+    box-shadow: 0 5px 15px rgba(78, 52, 46, 0.08);
+}
+
+.claim-card h3 {
+    color: #4E342E;
+    margin-bottom: 12px;
+}
+
+.claim-card p {
+    color: #795548;
+    margin: 8px 0;
+}
+
+.claim-card button {
+    padding: 10px 20px;
+    margin: 12px 10px 0 0;
+    border: none;
+    border-radius: 8px;
+    background: #795548;
+    color: white;
+    cursor: pointer;
+}
+
+.claim-card button:hover {
+    background: #4E342E;
+}
