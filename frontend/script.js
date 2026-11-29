@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = "https://findster-backend.onrender.com/api";
 
 let token = localStorage.getItem("token") || "";
 
@@ -260,7 +260,8 @@ function displayItems(items) {
 
             img.src = item.image.startsWith("http")
                 ? item.image
-                : "http://localhost:5000" + item.image;
+                : "https://findster-backend.onrender.com" +
+                  (item.image.startsWith("/") ? item.image : "/" + item.image);
 
             img.alt = item.itemName;
             img.style.width = "100%";
@@ -360,7 +361,8 @@ function showItemDetails(item) {
     const image = item.image
         ? (item.image.startsWith("http")
             ? item.image
-            : "http://localhost:5000" + item.image)
+            : "https://findster-backend.onrender.com" +
+              (item.image.startsWith("/") ? item.image : "/" + item.image))
         : "";
 
     popup.innerHTML = `
