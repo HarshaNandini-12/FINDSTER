@@ -1,74 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FINDSTER </title>
+
+    <title>FINDSTER | Lost Today. Found Tomorrow.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
+<!-- NAVBAR -->
 
-            <div class="logo">FINDSTER</div>
+<header class="navbar">
 
-            <div class="nav-links">
-                <a href="#home">Home|</a>
-                <a href="#items">Browse Items|</a>
-                <a href="#report">Report Item</a>
-            </div>
+    <a href="#home" class="logo">
+        FIND<span>STER</span>
+        <small>CAMPUS LOST & FOUND PORTAL</small>
+    </a>
 
-            <div class="nav-buttons">
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#items">Browse Items</a>
+        <a href="#report">Report Item</a>
+    </nav>
 
-                <button class="login-btn" id="loginBtn"
-                    onclick="showLogin()">
-                    Login
-                </button>
+    <div class="nav-buttons">
 
-                <button class="signup-btn" id="signupBtn"
-                    onclick="showRegister()">
-                    Sign Up
-                </button>
+        <button id="loginBtn" class="nav-login"
+            onclick="showLogin()">Login</button>
 
-                <button class="login-btn" id="adminBtn"
-                    onclick="loadAdminClaims()">
-                    Admin Dashboard
-                </button>
+        <button id="signupBtn" class="nav-signup"
+            onclick="showRegister()">Sign Up</button>
 
-                <button class="login-btn" id="logoutBtn"
-                    onclick="logout()">
-                    Logout
-                </button>
+        <button id="adminBtn" class="nav-admin"
+            onclick="loadAdminClaims()" style="display:none;">
+            Admin Dashboard
+        </button>
 
-                <button onclick="showMyClaims()">
-                    My Claims
-                </button>
+        <button onclick="showMyClaims()" id="myClaimsBtn"
+            class="nav-login" style="display:none;">
+            My Claims
+        </button>
 
-            </div>
+        <button id="logoutBtn" class="nav-signup"
+            onclick="logout()" style="display:none;">
+            Logout
+        </button>
 
-        </nav>
-    </header>
+    </div>
 
+</header>
+
+
+<main>
 
     <!-- HOME SECTION -->
+
     <section id="home" class="hero">
+
+        <div class="hero-overlay"></div>
 
         <div class="hero-content">
 
-            <p>FINDSTER | | A Second Chance for Every Lost Thing</p>
-
-            <h1>Your belongings Your responsibility!.</h1>
-
-            <p>
-                Your campus community can help you find
-                what you have lost.
+            <p class="hero-tag">
+                WELCOME TO SAIU CAMPUS COMMUNITY
             </p>
 
-            <a href="#items">Explore Items</a>
+            <h1>
+                <span class="heading-cream">
+                    Lost moments to
+                </span>
+
+                <span class="heading-gold">
+                    Found Connections.
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                A smarter way to reconnect people with their belongings.
+                Report lost items, discover found items and help make
+                your campus a better place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#items" class="primary-btn">
+                    Explore Items <span>↗</span>
+                </a>
+
+                <button class="secondary-btn"
+                    onclick="showReportForm()">
+                    Report an Item <span>＋</span>
+                </button>
+
+            </div>
+
+            <div class="hero-note">
+                <span class="note-line"></span>
+                Every Loss has a Way Back.
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>DISCOVER</span>
+            <span class="hero-bottom-dot"></span>
+            <span>CONNECT</span>
+            <span class="hero-bottom-dot"></span>
+            <span>RECOVER</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION SECTION -->
+
+    <section class="welcome-section">
+
+        <div class="welcome-heading">
+
+            <p class="section-label">
+                A CAMPUS THAT CARES
+            </p>
+
+            <h2>
+                Every lost item has a <span>story.</span>
+            </h2>
+
+            <p>
+                Let's help every story find its way back.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <div class="feature-number">01</div>
+
+                <div class="feature-icon">⌕</div>
+
+                <h3>Discover</h3>
+
+                <p>
+                    Browse reported items and search for your
+                    missing belongings.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card feature-card-highlight">
+
+                <div class="feature-number">02</div>
+
+                <div class="feature-icon">＋</div>
+
+                <h3>Report</h3>
+
+                <p>
+                    Share details about something you lost
+                    or found on campus.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-number">03</div>
+
+                <div class="feature-icon">↗</div>
+
+                <h3>Reconnect</h3>
+
+                <p>
+                    Submit claims and help belongings return
+                    to their owners.
+                </p>
+
+            </article>
 
         </div>
 
@@ -76,87 +195,183 @@
 
 
     <!-- BROWSE ITEMS SECTION -->
+
     <section id="items" class="items-section">
 
         <div class="items-content">
 
-            <h2>Explore Items</h2>
+            <div class="section-heading">
 
-            <p>
-                Discover lost and found belongings
-                reported by students.
-            </p>
+                <div>
+
+                    <p class="section-label">
+                        THE CAMPUS COLLECTION
+                    </p>
+
+                    <h2>
+                        Explore <span>Items</span>
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Your missing item might be waiting here.
+                    </p>
+
+                </div>
+
+                <div class="section-side-text">
+                    FIND WHAT<br>
+                    YOU'RE LOOKING FOR.
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
 
             <div class="search-box">
+
+                <span class="search-icon">⌕</span>
 
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Search for an item..."
+                    placeholder="Search by item name, category or location..."
                 >
 
-                <button onclick="searchItems()">Search</button>
+                <button onclick="searchItems()">
+                    Search Items
+                </button>
+
+            </div>
+
+
+            <!-- DYNAMIC ITEMS -->
+
+            <div id="itemList" class="item-list">
+                <!-- Items are loaded dynamically by script.js -->
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORT SECTION -->
+
+    <section id="report" class="report-section">
+
+        <div class="report-content">
+
+            <p class="section-label">
+                BE PART OF THE SOLUTION
+            </p>
+
+            <h2>
+                Found something?<br>
+                <span>Make someone's day.</span>
+            </h2>
+
+            <p>
+                Your small action can help someone recover
+                something important.
+            </p>
+
+            <button class="report-main-btn"
+                onclick="showReportForm()">
+                Report an Item <span>↗</span>
+            </button>
+
+        </div>
+
+
+        <div class="report-decoration">
+
+            <div class="decoration-circle circle-one"></div>
+
+            <div class="decoration-circle circle-two"></div>
+
+            <div class="decoration-card">
+
+                <span>F</span>
+
+                <p>FINDSTER</p>
+
+                <small>
+                    LOST TODAY. FOUND TOMORROW.
+                </small>
 
             </div>
 
         </div>
 
-        <div id="itemList" class="item-list">
-            <p>Loading items...</p>
-        </div>
-
     </section>
 
 
-    <!-- REPORT ITEM SECTION -->
-    <section id="report" class="report-section">
+    <!-- LOGIN AND REGISTER SECTION -->
 
-        <h2>Lost or Found Something?</h2>
-
-        <p>Help someone recover their belongings.</p>
-
-        <button onclick="showReportForm()">
-            Report an Item
-        </button>
-
-    </section>
-
-
-    <!-- LOGIN / REGISTER SECTION -->
     <section id="authSection" class="form-section hidden">
 
-        <h2 id="authTitle">Login</h2>
+        <div class="form-heading">
+
+            <p class="section-label">
+                WELCOME TO FINDSTER
+            </p>
+
+            <h2 id="authTitle">Login</h2>
+
+            <p>
+                Be part of your campus lost and found community.
+            </p>
+
+        </div>
+
 
         <form id="authForm">
 
-            <div id="nameField">
+            <div id="nameField" class="form-group hidden">
+
+                <label for="name">Full Name</label>
 
                 <input
                     type="text"
                     id="name"
-                    name="name"
-                    placeholder="Full Name"
+                    placeholder="Enter your full name"
                 >
 
             </div>
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Email Address"
-                required
-            >
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Password"
-                required
-            >
+            <div class="form-group">
 
-            <button type="submit" id="authSubmitButton">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit"
+                id="authSubmitButton"
+                class="form-submit">
                 Login
             </button>
 
@@ -166,79 +381,134 @@
 
 
     <!-- REPORT FORM SECTION -->
+
     <section id="reportSection" class="form-section hidden">
 
-        <h2>Report an Item</h2>
+        <div class="form-heading">
 
-        <form id="reportForm" enctype="multipart/form-data">
+            <p class="section-label">
+                HELP YOUR CAMPUS COMMUNITY
+            </p>
 
-            <input
-                type="text"
-                id="itemName"
-                name="itemName"
-                placeholder="Item Name"
-                required
-            >
+            <h2>Report an <span>Item</span></h2>
 
-            <textarea
-                id="description"
-                name="description"
-                placeholder="Describe the item"
-                required
-            ></textarea>
+            <p>
+                Enter the details below to report a lost or found item.
+            </p>
 
-            <select id="category" name="category" required>
+        </div>
 
-                <option value="">Select Category</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Accessories">Accessories</option>
-                <option value="Documents">Documents</option>
-                <option value="Personal Belongings">Personal Belongings</option>
-                <option value="Other">Other</option>
 
-            </select>
+        <form id="reportForm">
 
-            <select id="status" name="status" required>
+            <div class="form-group">
 
-                <option value="">Select Status</option>
-                <option value="Lost">Lost</option>
-                <option value="Found">Found</option>
+                <label for="itemName">Item Name</label>
 
-            </select>
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Example: Wireless Mouse"
+                    required
+                >
 
-            <input
-                type="text"
-                id="location"
-                name="location"
-                placeholder="Where was it lost or found?"
-                required
-            >
+            </div>
 
-            <label for="itemImage">Upload Item Image</label>
 
-            <input
-                type="file"
-                id="itemImage"
-                name="image"
-                accept="image/*"
-            >
+            <div class="form-group">
 
-            <img
-                id="imagePreview"
-                src=""
-                alt="Image Preview"
-                style="display:none; max-width:200px;"
-            >
+                <label for="description">Description</label>
 
-            <input
-                type="text"
-                id="contact"
-                name="contact"
-                placeholder="Contact Details"
-                required
-            >
+                <textarea
+                    id="description"
+                    placeholder="Describe the item..."
+                    required
+                ></textarea>
 
-            <button type="submit">
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+
+                        <option value="">Select category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Books">Books</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">Status</label>
+
+                    <select id="status" required>
+
+                        <option value="">Select status</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="location">Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Where was it lost or found?"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="itemImage">Upload Item Image</label>
+
+                <input
+                    type="file"
+                    id="itemImage"
+                    name="image"
+                    accept="image/*"
+                >
+
+                <div id="imagePreview"></div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contact">Contact Information</label>
+
+                <input
+                    type="text"
+                    id="contact"
+                    placeholder="Enter contact details"
+                >
+
+            </div>
+
+
+            <button type="submit" class="form-submit">
                 Submit Report
             </button>
 
@@ -248,54 +518,94 @@
 
 
     <!-- MY CLAIMS SECTION -->
+
     <section id="myClaimsSection" class="form-section hidden">
 
-        <h2>Track My Claims</h2>
+        <div class="form-heading">
 
-        <p>Check the current status of your submitted claims.</p>
+            <p class="section-label">
+                YOUR ACTIVITY
+            </p>
 
-        <button type="button" onclick="trackMyClaims()">
+            <h2>My <span>Claims</span></h2>
+
+            <p>
+                Check the progress of your submitted claims.
+            </p>
+
+        </div>
+
+
+        <button onclick="trackMyClaims()"
+            class="form-submit track-button">
             Track My Claims
         </button>
 
-        <div id="myClaimsList"></div>
+        <div id="myClaimsList" class="claims-container"></div>
 
     </section>
 
 
     <!-- ADMIN DASHBOARD -->
+
     <section id="adminSection" class="form-section hidden">
 
-        <h2>Admin Dashboard</h2>
+        <div class="form-heading">
 
-        <p>Review and manage submitted claims.</p>
+            <p class="section-label">
+                MANAGEMENT AREA
+            </p>
 
-        <div id="claimsList">
+            <h2>Admin <span>Dashboard</span></h2>
 
-            <p>Click Admin Dashboard to load claims.</p>
+            <p>
+                Review and manage submitted claims.
+            </p>
 
         </div>
 
+        <div id="claimsList" class="claims-container"></div>
+
     </section>
 
-
-    <!-- FOOTER -->
-    <footer>
-
-        <h3>FINDSTER.</h3>
-
-        <p>Your Belongings! Your Right!.</p>
-
-        <p>
-            Helping students reconnect with their belongings.
-        </p>
-
-        <p>© 2026 FINDSTER. All Rights Reserved.</p>
-
-    </footer>
+</main>
 
 
-    <script src="script.js"></script>
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div>
+
+            <a href="#home" class="footer-logo">
+                FIND<span>STER</span>
+            </a>
+
+            <p>Lost Today. Found Tomorrow.</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 FINDSTER. Campus Lost & Found Portal.
+        </span>
+
+        <a href="#home">
+            Back to top ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>

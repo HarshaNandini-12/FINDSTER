@@ -1,0 +1,27 @@
+$kind: http-request
+name: http://localhost:5000/api/items/report
+description: ""
+url: http://localhost:5000/api/items/report
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"itemName\": \"Black Wallet\",\r
+
+    \  \"description\": \"Black wallet found near library\",\r
+
+    \  \"category\": \"Accessories\",\r
+
+    \  \"status\": \"Found\",\r
+
+    \  \"location\": \"Library\",\r
+
+    \  \"contact\": \"teststudent123@gmail.com\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1edh}}"
+order: 6000

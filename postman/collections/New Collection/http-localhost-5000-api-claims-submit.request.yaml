@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:5000/api/claims/submit
+description: ""
+url: http://localhost:5000/api/claims/submit
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"item\": \"6b0bacbf08374f607d7e3a85\",\r
+
+    \  \"claimantName\": \"Second Student\",\r
+
+    \  \"claimantEmail\": \"secondstudent123@gmail.com\",\r
+
+    \  \"description\": \"This is my wallet. I can identify its details.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1edh}}"
+order: 5000

@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:5000/api/items/search
+description: ""
+url: http://localhost:5000/api/items/search?q=mouse
+method: GET
+queryParams:
+  q: mouse
+order: 7000
