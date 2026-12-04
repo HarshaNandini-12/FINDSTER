@@ -2209,28 +2209,3 @@ html {
     align-items: center;
     justify-content: center;
 }
-/* FINDSTER HERO IMAGE DISPLAY FIX */
-
-.hero {
-    background-size: cover !important;
-    background-position: center top !important;
-    background-repeat: no-repeat !important;
-    animation: none !important;
-}
-
-/* DESKTOP */
-@media (min-width: 701px) {
-    .hero {
-        min-height: 620px;
-        background-position: center top !important;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 700px) {
-    .hero {
-        min-height: 530px;
-        background-position: center top !important;
-        background-size: cover !important;
-    }
-}
