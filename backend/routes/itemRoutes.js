@@ -2,30 +2,19 @@ const express = require("express");
 const Item = require("../models/Item");
 const User = require("../models/User");
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
+const cloudinary = require("cloudinary").v2;
 
 const { verifyToken } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// IMAGE UPLOAD FOLDER
-const uploadFolder = path.join(__dirname, "..", "uploads");
-
-if (!fs.existsSync(uploadFolder)) {
-    fs.mkdirSync(uploadFolder, { recursive: true });
-}
-
-// MULTER STORAGE
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, uploadFolder);
-    },
-
-    filename: function (req, file, cb) {
-        cb(null, Date.now() + path.extname(file.originalname));
-    }
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
+
+const storage = multer.memoryStorage();
 
 const upload = multer({
     storage: storage,
@@ -47,6 +36,23 @@ const upload = multer({
         }
     }
 });
+
+function uploadToCloudinary(buffer) {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            { folder: "findster" },
+            (error, result) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result.secure_url);
+                }
+            }
+        );
+
+        stream.end(buffer);
+    });
+}
 
 // REPORT ITEM
 router.post(
@@ -94,15 +100,19 @@ router.post(
                 });
             }
 
+            let imageUrl = "";
+
+            if (req.file) {
+                imageUrl = await uploadToCloudinary(req.file.buffer);
+            }
+
             const item = await Item.create({
                 itemName,
                 description,
                 category,
                 status,
                 location,
-                image: req.file
-                    ? `/uploads/${req.file.filename}`
-                    : "",
+                image: imageUrl,
                 contact,
                 reportedBy: user._id
             });
