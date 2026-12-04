@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +12,13 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+    </style>
 </head>
 
 <body>
@@ -28,6 +34,7 @@
 
     <nav class="nav-links">
         <a href="#home">Home</a>
+        <a href="#about">About</a>
         <a href="#items">Browse Items</a>
         <a href="#report">Report Item</a>
     </nav>
@@ -46,9 +53,9 @@
         </button>
 
         <button id="adminDashboardBtn" class="nav-admin"
-    onclick="loadAdminDashboard()" style="display:none;">
-    Admin Dashboard
-</button>
+            onclick="loadAdminDashboard()" style="display:none;">
+            Admin Dashboard
+        </button>
 
         <button onclick="showMyClaims()" id="myClaimsBtn"
             class="nav-login" style="display:none;">
@@ -157,7 +164,6 @@
 
             </div>
 
-
             <!-- SEARCH -->
 
             <div class="search-box">
@@ -175,7 +181,6 @@
                 </button>
 
             </div>
-
 
             <!-- DYNAMIC ITEMS -->
 
@@ -214,7 +219,6 @@
             </button>
 
         </div>
-
 
         <div class="report-decoration">
 
@@ -257,7 +261,6 @@
 
         </div>
 
-
         <form id="authForm">
 
             <div id="nameField" class="form-group hidden">
@@ -272,7 +275,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="email">Email Address</label>
@@ -286,7 +288,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="password">Password</label>
@@ -299,7 +300,6 @@
                 >
 
             </div>
-
 
             <button type="submit"
                 id="authSubmitButton"
@@ -330,8 +330,22 @@
 
         </div>
 
-
         <form id="reportForm">
+
+            <div class="caption-circles">
+
+                <div class="caption-circle">
+                    <h2>Lost something?</h2>
+                    <p>Don't lose hope...</p>
+                    <h3>FINDSTER is here.</h3>
+                </div>
+
+                <div class="caption-circle">
+                    <h2>Found something?</h2>
+                    <p>Make someone's day brighter.</p>
+                </div>
+
+            </div>
 
             <div class="form-group">
 
@@ -346,7 +360,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="description">Description</label>
@@ -358,7 +371,6 @@
                 ></textarea>
 
             </div>
-
 
             <div class="form-row">
 
@@ -379,7 +391,6 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label for="status">Status</label>
@@ -396,7 +407,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="location">Location</label>
@@ -410,7 +420,6 @@
 
             </div>
 
-
             <!-- IMAGE UPLOAD AND CAMERA OPTIONS -->
 
             <div class="form-group">
@@ -418,8 +427,6 @@
                 <label>Item Image</label>
 
                 <div class="image-options">
-
-                    <!-- UPLOAD EXISTING IMAGE -->
 
                     <label for="itemImage" class="image-option-btn">
                         📁 Upload File
@@ -433,16 +440,12 @@
                         hidden
                     >
 
-
-                    <!-- TAKE PHOTO USING CAMERA -->
-
                     <label for="cameraImage" class="image-option-btn">
                         📸 Take Photo
                     </label>
 
                     <input
                         type="file"
-
                         id="cameraImage"
                         accept="image/*"
                         capture="environment"
@@ -451,12 +454,9 @@
 
                 </div>
 
-                <!-- IMAGE PREVIEW -->
-
                 <div id="imagePreview"></div>
 
             </div>
-
 
             <div class="form-group">
 
@@ -469,7 +469,6 @@
                 >
 
             </div>
-
 
             <button type="submit" class="form-submit">
                 Submit Report
@@ -497,7 +496,6 @@
             </p>
 
         </div>
-
 
         <button onclick="trackMyClaims()"
             class="form-submit track-button">
@@ -531,9 +529,10 @@
 
     </section>
 
-    <!-- INTRODUCTION SECTION -->
 
-    <section class="welcome-section">
+    <!-- INTRODUCTION / ABOUT SECTION -->
+
+    <section id="about" class="welcome-section">
 
         <div class="welcome-heading">
 
@@ -568,7 +567,6 @@
 
             </article>
 
-
             <article class="feature-card feature-card-highlight">
 
                 <div class="feature-number">02</div>
@@ -583,7 +581,6 @@
                 </p>
 
             </article>
-
 
             <article class="feature-card">
 
@@ -624,7 +621,6 @@
         </div>
 
     </div>
-
 
     <div class="footer-bottom">
 

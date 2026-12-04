@@ -1949,3 +1949,254 @@ a {
     border-radius: 15px;
     margin-top: 15px;
 }
+.caption-circle {
+    animation: floatCircle 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.caption-circle:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.caption-circle:hover {
+    transform: scale(1.05);
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+/* FINDSTER FLOATING CAPTION CIRCLES */
+
+.caption-circle {
+    width: 100%;
+    max-width: 320px;
+    min-height: 170px;
+    height: auto;
+    border-radius: 18px;
+    background: #654832;
+    border: 1px solid #B99570;
+    color: #F5EBDD;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: floatCircle 4s ease-in-out infinite;
+}
+
+.caption-circle:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.caption-circle:hover {
+    scale: 1.03;
+}
+
+.caption-circle h2 {
+    color: #F5EBDD;
+}
+
+.caption-circle p {
+    color: #D8B995;
+}
+
+.caption-circle:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.caption-circle:hover {
+    scale: 1.05;
+}
+/* REPORT FORM SIDE-BY-SIDE LAYOUT */
+
+.caption-circles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+.caption-circle:nth-child(1) {
+    align-self: flex-start;
+}
+
+.caption-circle:nth-child(2) {
+    align-self: flex-end;
+}
+
+/* FORM LAYOUT */
+.report-form-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .report-form-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .caption-circles {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .caption-circle {
+        width: 190px;
+        height: 190px;
+    }
+}
+/* FINDSTER TWO-TONE BROWN THEME */
+
+.report-form-container {
+    background: linear-gradient(
+        135deg,
+        #D8B995,
+        #704832
+    );
+    border-radius: 28px;
+    padding: 40px;
+    gap: 35px;
+}
+
+/* CAPTION CARDS */
+
+.caption-circle {
+    border-radius: 18px;
+    border: 1px solid #C6A987;
+    box-shadow: 0 12px 25px rgba(45, 25, 12, 0.2);
+    transition: all 0.35s ease;
+}
+
+/* FIRST CARD - DARK BROWN */
+
+.caption-circle:nth-child(1) {
+    background: #493426;
+    color: #F5EBDD;
+}
+
+/* SECOND CARD - LIGHT BROWN */
+
+.caption-circle:nth-child(2) {
+    background: #D8B995;
+    color: #493426;
+}
+
+/* CARD TEXT */
+
+.caption-circle:nth-child(1) h2,
+.caption-circle:nth-child(1) h3 {
+    color: #F5EBDD;
+}
+
+.caption-circle:nth-child(1) p {
+    color: #D8B995;
+}
+
+.caption-circle:nth-child(2) h2,
+.caption-circle:nth-child(2) p {
+    color: #493426;
+}
+
+/* HOVER EFFECT */
+
+.caption-circle:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* FORM PANEL */
+
+#reportForm {
+    background: #F8F0E5;
+    padding: 30px;
+    border-radius: 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .report-form-container {
+        padding: 18px;
+        grid-template-columns: 1fr;
+    }
+
+    #reportForm {
+        padding: 20px;
+    }
+}
+html {
+    scroll-behavior: smooth;
+}
+/* FINDSTER 3D STICKY NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+
+    width: calc(100% - 50px);
+    margin: 15px auto;
+    padding: 20px 30px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        120deg,
+        #C9A783,
+        #E2C9AA
+    );
+
+    border: 3px solid #FFF5E8;
+
+    box-shadow:
+        0 5px 0 #B99A78,
+        0 12px 25px rgba(91, 62, 39, 0.20);
+}
+
+/* NAVIGATION LINKS */
+.navbar .nav-links {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        width: calc(100% - 20px);
+        padding: 12px 15px;
+        top: 5px;
+        border-radius: 23px;
+    }
+}
+.navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    background: #FFFFFF;
+    border: 2px solid #F5EBDD;
+    border-radius: 25px;
+    box-shadow: 0 8px 22px rgba(80, 55, 35, 0.15);
+}
