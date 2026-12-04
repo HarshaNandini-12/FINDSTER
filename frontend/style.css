@@ -1866,3 +1866,55 @@ a {
     font-weight: 800;
     display: inline-block;
 }
+
+.hero {
+    min-height: 620px;
+    padding: 90px 9%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(236, 161, 161, 0.45),
+            transparent 60%
+        ),
+        linear-gradient(
+            90deg,
+            #260401c7,
+            #4c120261,
+            rgba(36, 6, 1, 0.12)
+        ),
+        url("images/campus.jpeg") center/cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+/* SIMPLE ITEM ZOOM EFFECT */
+
+.item-card {
+    transition: transform 0.35s ease;
+    border: none !important;
+    outline: none !important;
+}
+
+.item-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    border: none !important;
+    outline: none !important;
+}
+
+/* REMOVE YELLOW FOCUS OUTLINE */
+
+.item-card:focus,
+.item-card:focus-visible,
+.item-card:active {
+    outline: none !important;
+    border-color: transparent !important;
+}
