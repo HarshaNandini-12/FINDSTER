@@ -1,6 +1,11 @@
+
 const API = "https://findster-backend.onrender.com/api";
 
 let token = localStorage.getItem("token") || "";
+
+// SELECTED IMAGE
+let selectedImageFile = null;
+let previewObjectURL = null;
 
 // GET USER ROLE
 function getUserRole() {
@@ -33,6 +38,13 @@ function updateNavigation() {
 
     document.getElementById("adminBtn").style.display =
         loggedIn && role === "admin" ? "inline-block" : "none";
+
+    const myClaimsBtn = document.getElementById("myClaimsBtn");
+
+    if (myClaimsBtn) {
+        myClaimsBtn.style.display =
+            loggedIn && role !== "admin" ? "inline-block" : "none";
+    }
 }
 
 // LOGIN
@@ -87,20 +99,79 @@ function showReport() {
 }
 
 // IMAGE PREVIEW
-document.getElementById("itemImage").addEventListener("change", function() {
-    const file = this.files[0];
+function setSelectedImage(file) {
     const preview = document.getElementById("imagePreview");
 
-    if (file) {
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = "block";
-        preview.classList.remove("hidden");
-    } else {
-        preview.src = "";
-        preview.style.display = "none";
-        preview.classList.add("hidden");
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    selectedImageFile = file;
+
+    // Remove previous preview URL
+    if (previewObjectURL) {
+        URL.revokeObjectURL(previewObjectURL);
+    }
+
+    // Create new preview
+    previewObjectURL = URL.createObjectURL(file);
+
+    preview.innerHTML = "";
+
+    const img = document.createElement("img");
+    img.src = previewObjectURL;
+    img.alt = "Selected item photo";
+    img.style.width = "100%";
+    img.style.maxWidth = "300px";
+    img.style.maxHeight = "250px";
+    img.style.objectFit = "contain";
+    img.style.marginTop = "15px";
+    img.style.borderRadius = "10px";
+
+    preview.appendChild(img);
+    preview.style.display = "block";
+}
+
+// UPLOAD FILE
+document.getElementById("itemImage").addEventListener("change", function() {
+    if (this.files && this.files[0]) {
+        setSelectedImage(this.files[0]);
+
+        // Clear camera input
+        document.getElementById("cameraImage").value = "";
     }
 });
+
+// TAKE PHOTO
+document.getElementById("cameraImage").addEventListener("change", function() {
+    if (this.files && this.files[0]) {
+        setSelectedImage(this.files[0]);
+
+        // Clear upload input
+        document.getElementById("itemImage").value = "";
+    }
+});
+
+// CLEAR SELECTED IMAGE
+function clearSelectedImage() {
+    selectedImageFile = null;
+
+    document.getElementById("itemImage").value = "";
+    document.getElementById("cameraImage").value = "";
+
+    const preview = document.getElementById("imagePreview");
+
+    preview.innerHTML = "";
+    preview.style.display = "none";
+
+    if (previewObjectURL) {
+        URL.revokeObjectURL(previewObjectURL);
+        previewObjectURL = null;
+    }
+}
 
 // LOGIN AND REGISTRATION
 document.getElementById("authForm").addEventListener("submit", async function(e) {
@@ -166,7 +237,7 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
     }
 });
 
-// REPORT ITEM WITH PHOTO
+// REPORT ITEM WITH UPLOAD OR CAMERA PHOTO
 document.getElementById("reportForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
@@ -185,11 +256,15 @@ document.getElementById("reportForm").addEventListener("submit", async function(
     formData.append("location", document.getElementById("location").value);
     formData.append("contact", document.getElementById("contact").value);
 
-    const image = document.getElementById("itemImage").files[0];
-
-    if (image) {
-        formData.append("image", image);
+    // Add selected image from either upload or camera
+    if (selectedImageFile) {
+        formData.append("image", selectedImageFile);
     }
+
+    const submitButton = this.querySelector('button[type="submit"]');
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
 
     try {
         const response = await fetch(API + "/items/report", {
@@ -211,15 +286,16 @@ document.getElementById("reportForm").addEventListener("submit", async function(
 
         this.reset();
 
-        const preview = document.getElementById("imagePreview");
-        preview.src = "";
-        preview.style.display = "none";
-        preview.classList.add("hidden");
+        // Clear selected image and preview
+        clearSelectedImage();
 
         loadItems();
 
     } catch (error) {
         alert("Unable to connect to server.");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Report";
     }
 });
 
@@ -279,9 +355,9 @@ function displayItems(items) {
         heading.textContent = item.itemName;
 
         const badge = document.createElement("span");
-        badge.textContent = item.status.toUpperCase();
+        badge.textContent = (item.status || "").toUpperCase();
 
-        badge.className = item.status.toLowerCase() === "lost"
+        badge.className = (item.status || "").toLowerCase() === "lost"
             ? "status-badge lost"
             : "status-badge found";
 
@@ -619,13 +695,16 @@ function showMyClaims() {
         return;
     }
 
-    document.getElementById("myClaimsSection").classList.remove("hidden");
+    const section = document.getElementById("myClaimsSection");
 
-    document.getElementById("myClaimsSection").scrollIntoView({
+    section.classList.remove("hidden");
+
+    section.scrollIntoView({
         behavior: "smooth"
     });
-}
 
+    trackMyClaims();
+}
 // TRACK STUDENT CLAIMS
 async function trackMyClaims() {
     const claimsList = document.getElementById("myClaimsList");

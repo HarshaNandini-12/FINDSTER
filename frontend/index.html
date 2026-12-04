@@ -406,16 +406,46 @@
             </div>
 
 
+            <!-- IMAGE UPLOAD AND CAMERA OPTIONS -->
+
             <div class="form-group">
 
-                <label for="itemImage">Upload Item Image</label>
+                <label>Item Image</label>
 
-                <input
-                    type="file"
-                    id="itemImage"
-                    name="image"
-                    accept="image/*"
-                >
+                <div class="image-options">
+
+                    <!-- UPLOAD EXISTING IMAGE -->
+
+                    <label for="itemImage" class="image-option-btn">
+                        📁 Upload File
+                    </label>
+
+                    <input
+                        type="file"
+                        id="itemImage"
+                        name="image"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <!-- TAKE PHOTO USING CAMERA -->
+
+                    <label for="cameraImage" class="image-option-btn">
+                        📸 Take Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="cameraImage"
+                        accept="image/*"
+                        capture="environment"
+                        hidden
+                    >
+
+                </div>
+
+                <!-- IMAGE PREVIEW -->
 
                 <div id="imagePreview"></div>
 
@@ -496,7 +526,7 @@
     </section>
 
 
-    <!-- INTRODUCTION SECTION - MOVED TO BOTTOM -->
+    <!-- INTRODUCTION SECTION -->
 
     <section class="welcome-section">
 

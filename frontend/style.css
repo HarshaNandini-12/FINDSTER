@@ -1918,3 +1918,34 @@ a {
     outline: none !important;
     border-color: transparent !important;
 }
+/* IMAGE UPLOAD AND CAMERA OPTIONS */
+
+.image-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.image-option-btn {
+    padding: 14px 20px;
+    background: #493326;
+    color: #FFF8ED;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.image-option-btn:hover {
+    background: #765139;
+    transform: translateY(-3px);
+}
+
+#imagePreview img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-top: 15px;
+}
