@@ -45,6 +45,12 @@ function updateNavigation() {
         myClaimsBtn.style.display =
             loggedIn && role !== "admin" ? "inline-block" : "none";
     }
+    const adminBtn = document.getElementById("adminBtn");
+
+if (adminBtn) {
+    adminBtn.style.display = loggedIn ? "inline-block" : "none";
+    adminBtn.textContent = "Manage Claims";
+}
 }
 
 // LOGIN
@@ -575,23 +581,24 @@ function escapeHTML(value) {
     return div.innerHTML;
 }
 
-// ADMIN DASHBOARD
+// MANAGE CLAIMS - ADMIN AND ITEM OWNER
 async function loadAdminClaims() {
     const adminSection = document.getElementById("adminSection");
     const claimsList = document.getElementById("claimsList");
 
-    adminSection.classList.remove("hidden");
-    adminSection.scrollIntoView({ behavior: "smooth" });
-
-    if (!token || getUserRole() !== "admin") {
-        claimsList.textContent = "Please login as admin first.";
+    if (!token) {
+        alert("Please login first.");
+        showLogin();
         return;
     }
+
+    adminSection.classList.remove("hidden");
+    adminSection.scrollIntoView({ behavior: "smooth" });
 
     claimsList.textContent = "Loading claims...";
 
     try {
-        const response = await fetch(API + "/claims", {
+        const response = await fetch(API + "/claims/manage", {
             headers: {
                 "Authorization": "Bearer " + token
             }
@@ -600,14 +607,15 @@ async function loadAdminClaims() {
         const data = await response.json();
 
         if (!response.ok) {
-            claimsList.textContent = data.message || "Unable to load claims.";
+            claimsList.textContent =
+                data.message || "Unable to load claims.";
             return;
         }
 
         claimsList.innerHTML = "";
 
         if (!data.claims || data.claims.length === 0) {
-            claimsList.textContent = "No claims submitted yet.";
+            claimsList.textContent = "No claims received for your items.";
             return;
         }
 
@@ -627,7 +635,8 @@ async function loadAdminClaims() {
             email.textContent = "Email: " + claim.claimantEmail;
 
             const description = document.createElement("p");
-            description.textContent = "Description: " + claim.description;
+            description.textContent =
+                "Description: " + claim.description;
 
             const status = document.createElement("p");
             status.textContent = "Status: " + claim.status;
@@ -652,10 +661,40 @@ async function loadAdminClaims() {
         });
 
     } catch (error) {
-        claimsList.textContent = "Unable to connect to the server.";
+        claimsList.textContent = "Unable to connect to server.";
     }
 }
 
+
+// UPDATE CLAIM STATUS
+async function updateClaimStatus(claimId, status) {
+    try {
+        const response = await fetch(
+            API + "/claims/" + claimId + "/status",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({ status })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Unable to update claim.");
+            return;
+        }
+
+        alert(data.message);
+        loadAdminClaims();
+
+    } catch (error) {
+        alert("Unable to connect to server.");
+    }
+}
 // UPDATE CLAIM STATUS
 async function updateClaimStatus(claimId, status) {
     try {
