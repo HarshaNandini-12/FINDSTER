@@ -51,6 +51,17 @@ if (adminBtn) {
     adminBtn.style.display = loggedIn ? "inline-block" : "none";
     adminBtn.textContent = "Manage Claims";
 }
+const adminBtn = document.getElementById("adminBtn");
+const adminDashboardBtn = document.getElementById("adminDashboardBtn");
+
+if (adminBtn) {
+    adminBtn.style.display = loggedIn ? "inline-block" : "none";
+}
+
+if (adminDashboardBtn) {
+    adminDashboardBtn.style.display =
+        loggedIn && role === "admin" ? "inline-block" : "none";
+}
 }
 
 // LOGIN
@@ -665,6 +676,80 @@ async function loadAdminClaims() {
     }
 }
 
+// ADMIN DASHBOARD
+async function loadAdminDashboard() {
+
+    if (!token || getUserRole() !== "admin") {
+        alert("Admin access required.");
+        return;
+    }
+
+    const adminSection = document.getElementById("adminSection");
+
+    adminSection.classList.remove("hidden");
+    adminSection.scrollIntoView({ behavior: "smooth" });
+
+    const claimsList = document.getElementById("claimsList");
+
+    claimsList.textContent = "Loading all claims...";
+
+    try {
+        const response = await fetch(API + "/claims", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            claimsList.textContent =
+                data.message || "Unable to load admin claims.";
+            return;
+        }
+
+        claimsList.innerHTML = "";
+
+        if (!data.claims || data.claims.length === 0) {
+            claimsList.textContent = "No claims submitted yet.";
+            return;
+        }
+
+        data.claims.forEach(claim => {
+
+            const card = document.createElement("div");
+            card.className = "claim-card";
+
+            card.innerHTML = `
+                <h3>${claim.item ? claim.item.itemName : "Item unavailable"}</h3>
+                <p>Claimant: ${claim.claimantName}</p>
+                <p>Email: ${claim.claimantEmail}</p>
+                <p>Description: ${claim.description}</p>
+                <p>Status: ${claim.status}</p>
+            `;
+
+            if (claim.status === "Pending") {
+
+                const approve = document.createElement("button");
+                approve.textContent = "Approve";
+                approve.onclick = () =>
+                    updateClaimStatus(claim._id, "Approved");
+
+                const reject = document.createElement("button");
+                reject.textContent = "Reject";
+                reject.onclick = () =>
+                    updateClaimStatus(claim._id, "Rejected");
+
+                card.append(approve, reject);
+            }
+
+            claimsList.appendChild(card);
+        });
+
+    } catch (error) {
+        claimsList.textContent = "Unable to connect to server.";
+    }
+}
 
 // UPDATE CLAIM STATUS
 async function updateClaimStatus(claimId, status) {
