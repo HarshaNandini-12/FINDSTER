@@ -51,12 +51,9 @@ if (adminBtn) {
     adminBtn.style.display = loggedIn ? "inline-block" : "none";
     adminBtn.textContent = "Manage Claims";
 }
-const adminBtn = document.getElementById("adminBtn");
+
 const adminDashboardBtn = document.getElementById("adminDashboardBtn");
 
-if (adminBtn) {
-    adminBtn.style.display = loggedIn ? "inline-block" : "none";
-}
 
 if (adminDashboardBtn) {
     adminDashboardBtn.style.display =
