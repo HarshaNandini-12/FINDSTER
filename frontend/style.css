@@ -2518,3 +2518,44 @@ html {
         transform: translateY(-3px) rotate(1deg);
     }
 }
+/* FINDSTER - CLAIM ACTION BUTTONS */
+
+.claim-card button {
+    padding: 11px 25px;
+    margin: 12px 10px 5px 0;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: white;
+    box-shadow: 0 4px 10px rgba(70, 45, 30, 0.15);
+}
+
+/* APPROVE BUTTON */
+.claim-card button:first-of-type {
+    background: #58775A;
+}
+
+.claim-card button:first-of-type:hover {
+    background: #426247;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(55, 90, 60, 0.25);
+}
+
+/* REJECT BUTTON */
+.claim-card button:last-of-type {
+    background: #A65B50;
+}
+
+.claim-card button:last-of-type:hover {
+    background: #87443B;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(130, 60, 50, 0.22);
+}
+
+.claim-card button:active {
+    transform: scale(0.96);
+}
